@@ -1,0 +1,12 @@
+{
+  "name": "pfotenhof-tools",
+  "private": true,
+  "description": "Werkzeuge für Pfotenhof: lokaler Server und Browser-Tests",
+  "scripts": {
+    "serve": "node server.js .. 8768",
+    "test": "node smoketest.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

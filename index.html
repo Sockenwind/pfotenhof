@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pfotenhof – Entwicklung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="view"></canvas>
+
+  <header id="top">
+    <div class="brand"><svg class="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5.2" ry="4.4"/><ellipse cx="5.2" cy="10.4" rx="2.2" ry="2.8"/><ellipse cx="9.3" cy="6.2" rx="2.2" ry="2.9"/><ellipse cx="14.7" cy="6.2" rx="2.2" ry="2.9"/><ellipse cx="18.8" cy="10.4" rx="2.2" ry="2.8"/></svg>Pfotenhof</div>
+    <div class="stat" id="st-money" title="Kontostand"></div>
+    <div class="stat rep" id="st-rep"></div>
+    <div class="stat" id="st-dogs" title="Hunde / Zwinger"></div>
+    <div class="stat" id="st-adopted" title="Vermittelte Hunde"></div>
+    <div class="stat" id="st-time"></div>
+    <div id="speed">
+      <button data-s="0" title="Pause (Leertaste)"><svg viewBox="0 0 20 20"><rect x="4" y="3" width="4" height="14" rx="1"/><rect x="12" y="3" width="4" height="14" rx="1"/></svg></button>
+      <button data-s="1" title="Normal (1)"><svg viewBox="0 0 20 20"><path d="M6 3l10 7-10 7z"/></svg></button>
+      <button data-s="2" title="Schnell (2)"><svg viewBox="0 0 20 20"><path d="M2 4l8 6-8 6zM10 4l8 6-8 6z"/></svg></button>
+      <button data-s="3" title="Sehr schnell (3)"><svg viewBox="0 0 20 20"><path d="M0 5l6 5-6 5zM7 5l6 5-6 5zM14 5l6 5-6 5z"/></svg></button>
+    </div>
+    <div id="goal"></div>
+    <button id="menu-btn" title="Menü">☰</button>
+  </header>
+
+  <nav id="bar"></nav>
+  <aside id="panel" class="hidden"></aside>
+  <div id="toasts"></div>
+  <div id="tip" class="hidden"></div>
+  <div id="saved">Gespeichert</div>
+
+  <div id="start" class="overlay">
+    <div class="card">
+      <div class="logo"><svg class="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5.2" ry="4.4"/><ellipse cx="5.2" cy="10.4" rx="2.2" ry="2.8"/><ellipse cx="9.3" cy="6.2" rx="2.2" ry="2.9"/><ellipse cx="14.7" cy="6.2" rx="2.2" ry="2.9"/><ellipse cx="18.8" cy="10.4" rx="2.2" ry="2.8"/></svg>Pfotenhof</div>
+      <p class="claim">Jeder Hund verdient eine zweite Chance.</p>
+      <p>Baue ein kleines Tierheim zum besten Ort der Region aus: Zwinger, Ausläufe und ein Team, das sich kümmert. Finde für jeden Hund die Menschen, die wirklich zu ihm passen.</p>
+      <div class="btns">
+        <button id="btn-continue" class="btn big hidden">Weiterspielen</button>
+        <button id="btn-new" class="btn big">Neues Tierheim</button>
+      </div>
+      <p class="keys">Maus ziehen oder WASD: Karte verschieben · Mausrad: Zoom · Leertaste: Pause · 1–3: Tempo · Esc: abbrechen</p>
+      <p class="ver">Prototyp · Stufe 1</p>
+    </div>
+  </div>
+  <div id="loading" class="overlay"><div class="card">Lade Pfotenhof …</div></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Arbeitsregeln für Claude
+
+- **Sprache:** Deutsch – im Spiel und in der Kommunikation.
+- **Konzept:** Das Spielkonzept steht im Dokument „Pfotenhof – Spielkonzept“ (claude.ai, Slug `a593f5cd-e4a6-41d3-9ca1-a079efbc5641`). Entscheidungen dort nachtragen.
+- **Absprachen:** Größere neue Features und Balance-Änderungen vorher besprechen. Fehlerbehebungen dürfen direkt erfolgen.
+- **Grafiken:** Über ElevenLabs (Modell `gpt-image-2.5-sunburst`) mit dem leeren Zwinger als Stilvorlage, mehrere Objekte pro Bild. Credits sparsam einsetzen und vorher die Kosten nennen (ca. 190 Credits je Bild ohne Vorlage, ca. 430 mit Vorlage, Standard sind 4 Varianten). Aufbereitung mit `python3 tools/assets.py`.
+- **Vor dem Veröffentlichen testen:** `node tools/server.js . 8768` starten, dann `node tools/smoketest.js`. Siehe README.
+- **Spielstand-Schlüssel:** Entwicklung `pfotenhof.dev.save`.
