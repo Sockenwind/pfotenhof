@@ -158,7 +158,10 @@ async function boot() {
   initRender(canvas);
   await loadAssets();
   initUI(actions);
-  $('#btn-new').onclick = () => { if (!hasSave() || confirm('Ein neues Tierheim beginnen? Der bisherige Spielstand wird überschrieben.')) newGame(); };
+  // Rückfrage im Startbild (Browser-Dialoge sind im Artefakt-Rahmen gesperrt)
+  $('#btn-new').onclick = () => { if (!hasSave()) newGame(); else $('#confirm-new').classList.remove('hidden'); };
+  $('#btn-new-yes').onclick = () => { $('#confirm-new').classList.add('hidden'); newGame(); };
+  $('#btn-new-no').onclick = () => $('#confirm-new').classList.add('hidden');
   $('#btn-continue').onclick = () => { if (load()) afterLoad(); };
   $('#btn-continue').classList.toggle('hidden', !hasSave());
   $('#menu-btn').onclick = () => { if (!G.running) return; save(); G.speed = 0; $('#btn-continue').classList.remove('hidden'); $('#start').classList.remove('hidden'); refreshTop(true); };

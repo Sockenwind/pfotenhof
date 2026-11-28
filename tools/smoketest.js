@@ -112,6 +112,14 @@ const check = (ok, what) => { console.log(`${ok ? 'OK  ' : 'FEHL'} ${what}`); if
   const snap2 = await E(() => JSON.stringify({ d: __game.S.day, m: __game.S.money, n: __game.S.dogs.length }));
   check(snap === snap2, 'Spielstand korrekt geladen');
 
+  // Neues Spiel trotz Spielstand: Rückfrage im Startbild
+  await E(() => document.getElementById('menu-btn').click()); await page.waitForTimeout(200);
+  await page.click('#btn-new'); await page.waitForTimeout(150);
+  check(await E(() => !document.getElementById('confirm-new').classList.contains('hidden')), 'Rückfrage vor neuem Spiel erscheint');
+  await page.click('#btn-new-no');
+  check(await E(() => document.getElementById('confirm-new').classList.contains('hidden') && __game.S.day >= 4), 'Abbrechen behält den Spielstand');
+  await page.click('#btn-continue'); await page.waitForTimeout(200);
+
   // Abend-Ansicht
   await E(() => { __game.S.abs = Math.floor(__game.S.abs / 1440) * 1440 + 21 * 60 + 30; __game.S.min = 21 * 60 + 30; __game.G.speed = 0; });
   await page.waitForTimeout(300);

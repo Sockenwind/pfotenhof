@@ -130,6 +130,9 @@ button { font-family: inherit; cursor: pointer; }
 .claim { font-size: 18px; font-weight: 800; color: #b5652a; margin: 4px 0 12px; }
 .card p { font-size: 15px; line-height: 1.45; }
 .btns { display: grid; gap: 8px; margin: 18px 0 10px; }
+.confirm { background: #fff1dc; border: 1.5px solid var(--orange); border-radius: 12px; padding: 4px 12px 10px; margin-bottom: 10px; }
+.btns.two { grid-template-columns: 1fr 1fr; margin: 6px 0 0; }
+.btns.two .btn { margin-top: 0; }
 .keys { font-size: 12.5px !important; color: var(--muted); }
 .ver { font-size: 12px !important; color: var(--muted); margin: 0; }
 #loading { background: #6c9a4a; font-weight: 800; }
