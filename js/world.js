@@ -72,10 +72,9 @@ export function removeBuilding(b) {
   const d = def(b);
   if (d.cat === 'fest') return 'Der Empfang kann nicht abgerissen werden.';
   if (b.type === 'zwinger' && G.S.dogs.some((g) => g.kennel === b.id && g.state !== 'gone')) return 'Im Zwinger wohnt noch ein Hund.';
-  if (b.type === 'auslauf' && G.S.dogs.some((g) => g.yard === b.id)) return 'Im Auslauf sind gerade Hunde.';
-  if (b.type === 'auslauf' || b.type === 'futterkueche') {
-    for (const s of G.S.staff) if (s.task && s.task.bid === b.id) return 'Ein Pfleger braucht das Gebäude gerade.';
-  }
+  if (b.type === 'auslauf' && G.S.dogs.some((g) => g.yard === b.id || g.yardRes === b.id)) return 'Im Auslauf sind gerade Hunde.';
+  if (b.type === 'trainingsplatz' && G.S.dogs.some((g) => g.field === b.id || g.fieldRes === b.id)) return 'Auf dem Trainingsplatz wird gerade trainiert.';
+  for (const s of G.S.staff) if (s.task && s.task.bid === b.id) return `${s.name} braucht das Gebäude gerade.`;
   G.S.buildings = G.S.buildings.filter((x) => x !== b);
   money(Math.round(d.cost * ECON.refund), 'Abriss');
   rebuildIndex();

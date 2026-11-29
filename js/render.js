@@ -1,5 +1,5 @@
 // Darstellung: Sprites laden, isometrische Projektion, Boden, Objekte, Gedankenblasen, Nacht
-import { TW, TH, BUILDINGS, COATS, TIME } from './data.js';
+import { TW, TH, BUILDINGS, COATS, TIME, BODIES, NOISE } from './data.js';
 import { G, clamp } from './state.js';
 import { gridW, gridH, isPath, isRoad, inMap, canPlace, tilesOf, def, entrance } from './world.js';
 import { liveDogs, mood } from './dogs.js';
@@ -9,7 +9,7 @@ const dogCache = {};             // `${coat}-${pose}` -> Canvas
 let canvas, ctx, night, nctx, dpr = 1;
 export const hits = [];          // Klickflächen des letzten Bildes
 
-const DOG_H = 0.5 * TW, PERSON_H = 0.98 * TW;
+const DOG_H = 0.46 * TW, PERSON_H = 0.98 * TW;
 
 export async function loadAssets(base = 'assets/') {
   const man = await (await fetch(base + 'sprites.json')).json();
@@ -22,10 +22,10 @@ export async function loadAssets(base = 'assets/') {
 }
 
 // Hund in Fellfarbe umfärben (einmalig je Farbe und Haltung)
-function dogSprite(coat, pose) {
-  const k = `${coat}-${pose}`;
+function dogSprite(coat, pose, body = 'mittel') {
+  const k = `${body}-${coat}-${pose}`;
   if (dogCache[k]) return dogCache[k];
-  const s = spr['hund-' + pose]; if (!s) return null;
+  const s = spr[`hund-${body}-${pose}`] || spr[`hund-mittel-${pose}`]; if (!s) return null;
   const c = document.createElement('canvas'); c.width = s.w; c.height = s.h;
   const x = c.getContext('2d'); x.drawImage(s.img, 0, 0);
   const C = COATS[coat] || COATS[0];
@@ -46,7 +46,18 @@ function dogSprite(coat, pose) {
   }
   return (dogCache[k] = { img: c, w: s.w, h: s.h, ax: s.ax, ay: s.ay });
 }
-export function dogImage(d, pose = 'sitzt') { return dogSprite(d.coat, pose); }
+export function dogImage(d, pose = 'sitzt') { return dogSprite(d.coat, pose, d.body || 'mittel'); }
+const dogScaleOf = (body) => { const st = spr[`hund-${body}-steht`] || spr['hund-mittel-steht']; return DOG_H * (BODIES[body] || BODIES.mittel).size / (st ? st.h : 190); };
+// Haltung inkl. Laufbewegung (zwei Bilder im Wechsel) und Blickrichtung (vorne/hinten)
+function dogPose(d) {
+  if (d.moving) {
+    const back = d.dir && d.dir[0] + d.dir[1] < -0.05;
+    const frame = Math.floor(performance.now() / 160 + d.id * 0.7) % 2 ? 'laeuft' : 'steht';
+    return back ? frame + '-h' : frame;
+  }
+  if (d.state === 'leash' || d.state === 'toowner') return 'steht';
+  return d.pose || 'sitzt';
+}
 
 export function initRender(cv) {
   canvas = cv; ctx = cv.getContext('2d');
@@ -161,6 +172,12 @@ function bubble(px, py, icon) {
     ctx.fillStyle = '#e0475b'; ctx.beginPath(); ctx.moveTo(0, 5); ctx.bezierCurveTo(-9, -1, -5, -8, 0, -3); ctx.bezierCurveTo(5, -8, 9, -1, 0, 5); ctx.fill();
   } else if (icon === 'wait') {
     ctx.fillStyle = '#e07b2a'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('!', 0, 5);
+  } else if (icon === 'exam') {
+    ctx.fillStyle = '#3a7cc4'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('?', 0, 5);
+  } else if (icon === 'sick') {
+    ctx.fillStyle = '#2f9a55'; ctx.fillRect(-2.5, -7, 5, 14); ctx.fillRect(-7, -2.5, 14, 5);
+  } else if (icon === 'bark') {
+    ctx.fillStyle = '#c24a2c'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Wuff!', 0, 3);
   } else if (icon === 'love') {
     ctx.fillStyle = '#e0475b'; ctx.beginPath(); ctx.moveTo(0, 5); ctx.bezierCurveTo(-9, -1, -5, -8, 0, -3); ctx.bezierCurveTo(5, -8, 9, -1, 0, 5); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.font = 'bold 8px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('!', 0, 2);
@@ -169,9 +186,12 @@ function bubble(px, py, icon) {
 }
 
 export function needIcon(d) {
+  if (d.barkUntil && G.S.abs < d.barkUntil) return 'bark';
   const n = d.needs, low = Math.min(n.hunger, n.exercise, n.affection);
-  if (low >= 25) return null;
-  return low === n.hunger ? 'hunger' : low === n.exercise ? 'exercise' : 'affection';
+  if (low < 25) return low === n.hunger ? 'hunger' : low === n.exercise ? 'exercise' : 'affection';
+  if (d.health && !d.health.known) return 'exam';
+  if (d.health && d.health.cond !== 'gesund') return 'sick';
+  return null;
 }
 
 function darkness() {
@@ -201,6 +221,23 @@ export function draw() {
   } else if (tool && hv && (tool.kind === 'path' || tool.kind === 'remove')) {
     ctx.beginPath(); diamond(Math.floor(hv[0]), Math.floor(hv[1])); ctx.fillStyle = tool.kind === 'path' ? 'rgba(255,240,200,.5)' : 'rgba(220,60,60,.4)'; ctx.fill();
   }
+  // Lärm-Ansicht
+  if (G.showNoise) {
+    for (const d of liveDogs()) {
+      if (!d.noiseOut || d.noiseOut < 0.15) continue;
+      const [px, py] = iso(d.x, d.y), rx = NOISE.radius * TW * 0.5;
+      const g = ctx.createRadialGradient(px, py, 0, px, py, rx);
+      g.addColorStop(0, `rgba(225,55,45,${Math.min(0.62, 0.5 * d.noiseOut)})`); g.addColorStop(0.55, `rgba(225,55,45,${Math.min(0.3, 0.22 * d.noiseOut)})`); g.addColorStop(1, 'rgba(220,60,50,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(px, py, rx, rx / 2, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    for (const b of G.S.buildings) {
+      const d = BUILDINGS[b.type];
+      if (d.cat !== 'deko' || b.type === 'laterne' || b.type === 'bank') continue;
+      const [px, py] = iso(b.x + 0.5, b.y + 0.5);
+      ctx.strokeStyle = 'rgba(60,140,220,.55)'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+      ctx.beginPath(); ctx.ellipse(px, py, 2.5 * TW * 0.5, 2.5 * TW * 0.25, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    }
+  }
   // Auswahl eines Gebäudes
   if (G.sel && G.sel.kind === 'building') {
     const b = G.S.buildings.find((x) => x.id === G.sel.id);
@@ -210,17 +247,16 @@ export function draw() {
   // Objekte nach Tiefe sortiert
   const list = [];
   for (const b of G.S.buildings) { const d = BUILDINGS[b.type]; list.push([b.x + b.y + d.w + d.h - 1.5, 0, b]); }
-  const dogScale = DOG_H / (spr['hund-steht'] ? spr['hund-steht'].h : 200);
   for (const d of liveDogs()) {
-    if (d.state === 'away') continue;
+    if (d.state === 'away' || d.state === 'clinic') continue;
     let depth = d.x + d.y;
-    if (d.state === 'kennel' || d.state === 'yard') {
-      const b = G.S.buildings.find((x) => x.id === (d.state === 'kennel' ? d.kennel : d.yard));
+    if (d.state === 'kennel' || d.state === 'yard' || d.state === 'training') {
+      const b = G.S.buildings.find((x) => x.id === (d.state === 'kennel' ? d.kennel : d.state === 'yard' ? d.yard : d.field));
       if (b) { const bd = BUILDINGS[b.type]; depth = Math.max(depth, b.x + b.y + bd.w + bd.h - 1.5 + 0.01 + (d.x + d.y) * 0.001); }
     }
     list.push([depth, 1, d]);
   }
-  for (const s of G.S.staff) if (!s.home) list.push([s.x + s.y, 2, s]);
+  for (const s of G.S.staff) if (!s.home && !s.inside) list.push([s.x + s.y + (s.task && s.task.type === 'train' && s.task.step === 3 ? 0.02 : 0), 2, s]);
   for (const v of G.S.visitors) list.push([v.x + v.y, 3, v]);
   list.sort((a, b) => a[0] - b[0]);
   const personScale = PERSON_H / 225;
@@ -228,10 +264,10 @@ export function draw() {
   for (const [, k, o] of list) {
     if (k === 0) drawBuilding(o);
     else if (k === 1) {
-      const pose = o.moving ? 'steht' : (o.pose || 'sitzt');
-      drawChar('dog', o, dogSprite(o.coat, pose), dogScale);
+      const body = o.body || 'mittel';
+      drawChar('dog', o, dogSprite(o.coat, dogPose(o), body), dogScaleOf(body));
       const ic = (o.state === 'kennel' || o.state === 'yard') && needIcon(o);
-      if (ic) { const [px, py] = iso(o.x, o.y); bubbles.push([px + 10, py - DOG_H - 4, ic]); }
+      if (ic) { const [px, py] = iso(o.x, o.y); bubbles.push([px + 10, py - DOG_H * (BODIES[body] || BODIES.mittel).size - 4, ic]); }
     } else {
       drawChar(k === 2 ? 'staff' : 'visitor', o, spr[o.sprite], personScale);
       if (k === 3 && o.state === 'wait') { const [px, py] = iso(o.x, o.y); bubbles.push([px + 12, py - PERSON_H + 2, o.favorite ? 'love' : 'wait']); }

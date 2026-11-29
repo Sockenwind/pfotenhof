@@ -77,35 +77,173 @@
   "ax": 159.0,
   "ay": 330.0
  },
- "hund-liegt": {
-  "w": 200,
-  "h": 140,
-  "ax": 100.0,
-  "ay": 140.0
+ "hund-gross-laeuft": {
+  "w": 189,
+  "h": 175,
+  "ax": 94.5,
+  "ay": 175.0
  },
- "hund-sitzt": {
-  "w": 141,
-  "h": 222,
-  "ax": 70.5,
-  "ay": 222.0
+ "hund-gross-laeuft-h": {
+  "w": 183,
+  "h": 198,
+  "ax": 91.5,
+  "ay": 198.0
  },
- "hund-springt": {
-  "w": 173,
-  "h": 207,
-  "ax": 86.5,
-  "ay": 207.0
+ "hund-gross-liegt": {
+  "w": 198,
+  "h": 134,
+  "ax": 99.0,
+  "ay": 134.0
  },
- "hund-steht": {
+ "hund-gross-schlaeft": {
+  "w": 183,
+  "h": 109,
+  "ax": 91.5,
+  "ay": 109.0
+ },
+ "hund-gross-sitzt": {
+  "w": 144,
+  "h": 190,
+  "ax": 72.0,
+  "ay": 190.0
+ },
+ "hund-gross-springt": {
+  "w": 160,
+  "h": 195,
+  "ax": 80.0,
+  "ay": 195.0
+ },
+ "hund-gross-steht": {
+  "w": 186,
+  "h": 182,
+  "ax": 93.0,
+  "ay": 182.0
+ },
+ "hund-gross-steht-h": {
   "w": 179,
-  "h": 219,
+  "h": 200,
   "ax": 89.5,
-  "ay": 219.0
+  "ay": 200.0
+ },
+ "hund-klein-laeuft": {
+  "w": 174,
+  "h": 189,
+  "ax": 87.0,
+  "ay": 189.0
+ },
+ "hund-klein-laeuft-h": {
+  "w": 161,
+  "h": 195,
+  "ax": 80.5,
+  "ay": 195.0
+ },
+ "hund-klein-liegt": {
+  "w": 174,
+  "h": 146,
+  "ax": 87.0,
+  "ay": 146.0
+ },
+ "hund-klein-schlaeft": {
+  "w": 175,
+  "h": 104,
+  "ax": 87.5,
+  "ay": 104.0
+ },
+ "hund-klein-sitzt": {
+  "w": 128,
+  "h": 192,
+  "ax": 64.0,
+  "ay": 192.0
+ },
+ "hund-klein-springt": {
+  "w": 169,
+  "h": 174,
+  "ax": 84.5,
+  "ay": 174.0
+ },
+ "hund-klein-steht": {
+  "w": 169,
+  "h": 190,
+  "ax": 84.5,
+  "ay": 190.0
+ },
+ "hund-klein-steht-h": {
+  "w": 160,
+  "h": 200,
+  "ax": 80.0,
+  "ay": 200.0
+ },
+ "hund-mittel-laeuft": {
+  "w": 196,
+  "h": 178,
+  "ax": 98.0,
+  "ay": 178.0
+ },
+ "hund-mittel-laeuft-h": {
+  "w": 183,
+  "h": 187,
+  "ax": 91.5,
+  "ay": 187.0
+ },
+ "hund-mittel-liegt": {
+  "w": 214,
+  "h": 136,
+  "ax": 107.0,
+  "ay": 136.0
+ },
+ "hund-mittel-schlaeft": {
+  "w": 184,
+  "h": 105,
+  "ax": 92.0,
+  "ay": 105.0
+ },
+ "hund-mittel-sitzt": {
+  "w": 156,
+  "h": 189,
+  "ax": 78.0,
+  "ay": 189.0
+ },
+ "hund-mittel-springt": {
+  "w": 180,
+  "h": 186,
+  "ax": 90.0,
+  "ay": 186.0
+ },
+ "hund-mittel-steht": {
+  "w": 194,
+  "h": 187,
+  "ax": 97.0,
+  "ay": 187.0
+ },
+ "hund-mittel-steht-h": {
+  "w": 182,
+  "h": 200,
+  "ax": 91.0,
+  "ay": 200.0
+ },
+ "klinik": {
+  "w": 384,
+  "h": 394,
+  "ax": 183.0,
+  "ay": 394.0
  },
  "laterne": {
   "w": 126,
   "h": 283,
   "ax": 61.5,
   "ay": 283.0
+ },
+ "paar": {
+  "w": 146,
+  "h": 230,
+  "ax": 73.0,
+  "ay": 230.0
+ },
+ "personalhaus": {
+  "w": 348,
+  "h": 366,
+  "ax": 176.5,
+  "ay": 366.0
  },
  "pfleger-b": {
   "w": 106,
@@ -143,6 +281,12 @@
   "ax": 47.0,
   "ay": 213.0
  },
+ "student": {
+  "w": 86,
+  "h": 224,
+  "ax": 43.0,
+  "ay": 224.0
+ },
  "tanne": {
   "w": 184,
   "h": 342,
@@ -154,6 +298,30 @@
   "h": 351,
   "ax": 97.5,
   "ay": 351.0
+ },
+ "tieraerztin": {
+  "w": 71,
+  "h": 227,
+  "ax": 35.5,
+  "ay": 227.0
+ },
+ "trainer": {
+  "w": 101,
+  "h": 226,
+  "ax": 50.5,
+  "ay": 226.0
+ },
+ "trainingsplatz": {
+  "w": 488,
+  "h": 376,
+  "ax": 239.5,
+  "ay": 376.0
+ },
+ "vermittlerin": {
+  "w": 75,
+  "h": 229,
+  "ax": 37.5,
+  "ay": 229.0
  },
  "zwinger": {
   "w": 420,

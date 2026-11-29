@@ -3,9 +3,11 @@ import { TIME, BUILDINGS, TW, TH } from './data.js';
 import { G, freshState, save, load, hasSave, msg } from './state.js';
 import { rebuildIndex, place, canPlace, buildingAt, togglePath, isPath, removeBuilding, inMap, ofType, entrance } from './world.js';
 import { makeDog, dogById } from './dogs.js';
+import * as dogsApi from './dogs.js';
+import * as dataApi from './data.js';
 import { hire, staffById } from './staff.js';
 import { visitorById } from './visitors.js';
-import { advance, newGameSetup, startEvents } from './sim.js';
+import { advance, newGameSetup, startEvents, migrate } from './sim.js';
 import { loadAssets, initRender, resize, draw, screenToTile, hitTest, centerOn, iso } from './render.js';
 import { initUI, refreshTop, openPanel, closePanel, renderPanel, panelOpen, toast } from './ui.js';
 
@@ -16,9 +18,9 @@ function newGame() {
   G.S = freshState();
   rebuildIndex();
   const [k1, k2] = newGameSetup(place, hire);
-  G.S.dogs.push(makeDog(k1), makeDog(k2));
+  G.S.dogs.push(makeDog(k1, { healthy: true }), makeDog(k2, { healthy: true }));
   G.S.stats.rescued = 2;
-  hire(true);
+  hire('pfleger', true);
   startEvents();
   msg('Willkommen im Pfotenhof! Tante Gerda hat dir ihr kleines Tierheim vererbt – mit zwei Hunden und viel Arbeit.', 'good');
   msg('Klicke auf einen Hund, um seine Akte zu sehen. Baue als Erstes einen Auslauf, damit sich die Hunde austoben können.', 'info');
@@ -28,6 +30,7 @@ function newGame() {
 
 function afterLoad() {
   rebuildIndex();
+  migrate();
   const e = ofType('empfang')[0];
   if (e) centerOn(e.x + 1, e.y - 4);
   G.sel = null; G.tool = null; G.speed = 1; G.running = true;
@@ -167,7 +170,7 @@ async function boot() {
   $('#menu-btn').onclick = () => { if (!G.running) return; save(); G.speed = 0; $('#btn-continue').classList.remove('hidden'); $('#start').classList.remove('hidden'); refreshTop(true); };
   // Hintergrund für das Startbild: Vorschau eines frischen Tierheims
   G.S = freshState(); rebuildIndex();
-  const [k1, k2] = newGameSetup(place, () => {}); G.S.dogs.push(makeDog(k1), makeDog(k2)); rebuildIndex();
+  const [k1, k2] = newGameSetup(place, () => {}); G.S.dogs.push(makeDog(k1, { healthy: true }), makeDog(k2, { healthy: true })); rebuildIndex();
   const e0 = ofType('empfang')[0]; centerOn(e0.x + 1, e0.y - 5); G.cam.z = 0.7;
   requestAnimationFrame(frame);
   $('#loading').classList.add('hidden');
@@ -176,7 +179,7 @@ async function boot() {
 // Für Tests und Fehlersuche
 window.__game = {
   G, get S() { return G.S; }, newGame, save, load: () => { const ok = load(); if (ok) afterLoad(); return ok; },
-  advance, openPanel, closePanel, place, canPlace, hire, actions, iso, TW, TH,
+  advance, openPanel, closePanel, place, canPlace, hire, actions, iso, TW, TH, dogs: dogsApi, data: dataApi,
 };
 
 boot();

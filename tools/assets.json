@@ -1,9 +1,132 @@
 {
- "zwinger": {"raw": "zwinger-leer.png", "names": ["zwinger"], "maxw": 420},
- "hund": {"raw": "hund-posen.png", "names": ["hund-steht", "hund-sitzt", "hund-liegt", "hund-springt"], "maxw": 200, "anchor": "center"},
- "gebaeude": {"raw": "gebaeude.png", "names": ["auslauf", "futterkueche", "empfang"], "maxw": 520},
- "figuren": {"raw": "figuren.png", "names": ["pflegerin-a", "pfleger-b", "besucherin-a", "senior-a", "familie-a"], "maxh": 230, "anchor": "center"},
- "figuren2": {"raw": "figuren2.png", "names": ["pfleger-c", "pflegerin-d", "besucherin-b", "senior-b", "familie-b"], "maxh": 230, "anchor": "center"},
- "deko": {"raw": "deko.png", "names": ["baum", "tanne", "busch", "bank", "beet", "laterne"], "maxw": 300},
- "deko2": {"raw": "deko2.png", "names": ["baum2", "tanne2", "busch2", "_bank", "_beet", "_laterne"], "maxw": 300}
+ "zwinger": {
+  "raw": "zwinger-leer.png",
+  "names": [
+   "zwinger"
+  ],
+  "maxw": 420
+ },
+ "hunde-mittel": {
+  "raw": "hunde-mittel.png",
+  "names": [
+   "hund-mittel-steht",
+   "hund-mittel-laeuft",
+   "hund-mittel-sitzt",
+   "hund-mittel-liegt",
+   "hund-mittel-steht-h",
+   "hund-mittel-laeuft-h",
+   "hund-mittel-springt",
+   "hund-mittel-schlaeft"
+  ],
+  "maxh": 200,
+  "anchor": "center"
+ },
+ "hunde-klein": {
+  "raw": "hunde-klein.png",
+  "names": [
+   "hund-klein-steht",
+   "hund-klein-laeuft",
+   "hund-klein-sitzt",
+   "hund-klein-liegt",
+   "hund-klein-steht-h",
+   "hund-klein-laeuft-h",
+   "hund-klein-springt",
+   "hund-klein-schlaeft"
+  ],
+  "maxh": 200,
+  "anchor": "center"
+ },
+ "hunde-gross": {
+  "raw": "hunde-gross.png",
+  "names": [
+   "hund-gross-steht",
+   "hund-gross-laeuft",
+   "hund-gross-sitzt",
+   "hund-gross-liegt",
+   "hund-gross-steht-h",
+   "hund-gross-laeuft-h",
+   "hund-gross-springt",
+   "hund-gross-schlaeft"
+  ],
+  "maxh": 200,
+  "anchor": "center"
+ },
+ "gebaeude": {
+  "raw": "gebaeude.png",
+  "names": [
+   "auslauf",
+   "futterkueche",
+   "empfang"
+  ],
+  "maxw": 520
+ },
+ "figuren": {
+  "raw": "figuren.png",
+  "names": [
+   "pflegerin-a",
+   "pfleger-b",
+   "besucherin-a",
+   "senior-a",
+   "familie-a"
+  ],
+  "maxh": 230,
+  "anchor": "center"
+ },
+ "figuren2": {
+  "raw": "figuren2.png",
+  "names": [
+   "pfleger-c",
+   "pflegerin-d",
+   "besucherin-b",
+   "senior-b",
+   "familie-b"
+  ],
+  "maxh": 230,
+  "anchor": "center"
+ },
+ "deko": {
+  "raw": "deko.png",
+  "names": [
+   "baum",
+   "tanne",
+   "busch",
+   "bank",
+   "beet",
+   "laterne"
+  ],
+  "maxw": 300
+ },
+ "deko2": {
+  "raw": "deko2.png",
+  "names": [
+   "baum2",
+   "tanne2",
+   "busch2",
+   "_bank",
+   "_beet",
+   "_laterne"
+  ],
+  "maxw": 300
+ },
+ "gebaeude2": {
+  "raw": "gebaeude2.png",
+  "names": [
+   "klinik",
+   "trainingsplatz",
+   "personalhaus"
+  ],
+  "maxw": 540
+ },
+ "figuren3": {
+  "raw": "figuren3.png",
+  "names": [
+   "tieraerztin",
+   "trainer",
+   "vermittlerin",
+   "paar",
+   "student"
+  ],
+  "maxh": 230,
+  "anchor": "center"
+ }
 }

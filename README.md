@@ -2,7 +2,7 @@
 
 Ein Aufbau- und Management-Spiel im Browser: Aus einem kleinen, heruntergekommenen Tierheim wird der beste Ort der Region für Hunde, die eine zweite Chance brauchen. Bauen wie in klassischen Freizeitpark-Spielen, ein Team managen und für jeden Hund die Menschen finden, die wirklich zu ihm passen.
 
-Sprache: Deutsch. Plattform: PC und Laptop mit Maus. Stand: Prototyp, Stufe 1 des Konzepts.
+Sprache: Deutsch. Plattform: PC und Laptop mit Maus. Stand: Prototyp, Stufe 2 des Konzepts.
 
 ## Starten
 
@@ -26,10 +26,14 @@ Dann im Browser `http://localhost:8768/index.html` öffnen.
 | Leertaste | Pause |
 | 1 / 2 / 3 | Tempo normal / schnell / sehr schnell |
 
-## Spielprinzip (Stufe 1)
+## Spielprinzip
 
-- **Hunde** haben drei Bedürfnisse (Hunger, Bewegung, Zuneigung), eine Laune und ein bis drei Charakterzüge (Ängstlich, Energiebündel, Couch-Kartoffel, Kinderlieb, Clown). Fellfarben werden aus einem Sprite umgefärbt.
-- **Pfleger** arbeiten von 7 bis 19 Uhr und suchen sich selbst die dringendste Aufgabe: füttern (über die Futterküche), in den Auslauf bringen und wieder abholen, Gassi gehen (wenn kein Auslauf frei ist), kuscheln.
+- **Hunde** gibt es in drei Größen (klein, mittelgroß, groß) mit je acht Posen inklusive Ansicht von hinten und Laufbewegung; sechs Fellfarben werden aus dem Sprite umgefärbt. Sie haben drei Bedürfnisse (Hunger, Bewegung, Zuneigung), eine Laune und ein bis drei Charakterzüge (Ängstlich, Energiebündel, Couch-Kartoffel, Kinderlieb, Clown; aus Ängstlich wird mit Training Vorsichtig).
+- **Gesundheit:** Neue Hunde müssen untersucht werden, bevor sie vermittelt werden können; manche haben Parasiten, sind krank oder verletzt. Ohne eigene Klinik kommt jeden Morgen um 9 Uhr der (teurere) Tierarzt aus dem Ort, mit Tierklinik und Tierärztin geht es günstiger und schneller.
+- **Fertigkeiten:** Leinenführigkeit, Grundkommandos, Alleinbleiben, Stubenreinheit. Der Trainer übt auf dem Trainingsplatz (ohne Platz nur halb so wirksam am Zwinger); der Schwerpunkt lässt sich je Hund wählen. Fertigkeiten verbessern die Passung, z. B. Alleinbleiben für Berufstätige.
+- **Lärm:** Gestresste oder gelangweilte Hunde bellen und stressen ihre Nachbarn; Bäume und Büsche dämpfen. Die Lärm-Ansicht zeigt beides.
+- **Patenschaften:** Wer keinen passenden Hund findet, übernimmt manchmal eine Patenschaft für einen Hund, der schon länger da ist (4 € am Tag).
+- **Team:** Pfleger (füttern, Auslauf, Gassi, kuscheln), Tierärztin, Trainer und Vermittlerin (Besucher warten doppelt so lange, Beratung verbessert die Passung). Alle arbeiten von 7 bis 19 Uhr, suchen sich ihre Aufgaben selbst, werden müde und erholen sich im Personalhaus fast dreimal so schnell wie auf der Bank.
 - **Besucher** kommen von 10 bis 17 Uhr (mehr bei gutem Ruf), schauen sich Hunde an, verlieben sich oft in einen und warten am Empfang. Im Vermittlungsfenster zeigt die Passung mit Gründen, welcher Hund wirklich passt. Schlechte Passung führt nach ein paar Tagen oft zur Rückgabe, gute zu Postkarten.
 - **Wirtschaft:** Schutzgebühren, tägliche Spenden (abhängig von Ruf und Deko), Fundtierpauschale der Stadt; Löhne, Futter, Unterhalt.
 - **Ziele** führen durch die ersten Spielstunden und bringen Belohnungen.
@@ -54,7 +58,8 @@ Dann im Browser `http://localhost:8768/index.html` öffnen.
 | `assets/raw/` | KI-Rohbilder (ElevenLabs, GPT Image) |
 | `tools/assets.py`, `tools/assets.json` | Rohbilder freistellen, zerlegen und verkleinern |
 | `tools/server.js` | Lokaler Testserver |
-| `tools/smoketest.js` | Browser-Test (Playwright) |
+| `tools/smoketest.js` | Browser-Test Grundspiel (Playwright) |
+| `tools/stufe2test.js` | Browser-Test Stufe 2: Klinik, Training, Erschöpfung, Vermittlerin, Lärm, Patenschaften, alte Spielstände |
 
 ## Grafiken
 
@@ -71,6 +76,7 @@ freigestellt (grauer Hintergrund und Schatten werden entfernt), in Einzelteile z
 ```bash
 node tools/server.js . 8768 &
 node tools/smoketest.js
+node tools/stufe2test.js
 ```
 
 Bildschirmfotos landen in `tools/out/`.

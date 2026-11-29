@@ -36,5 +36,5 @@ export function follow(dog, lead) {
   const [dx, dy] = lead.dir || [1, 0];
   const tx = lead.x - dx * 0.45 + dy * 0.18, ty = lead.y - dy * 0.45 - dx * 0.18;
   dog.x += (tx - dog.x) * 0.5; dog.y += (ty - dog.y) * 0.5;
-  dog.flip = lead.flip; dog.moving = lead.moving;
+  dog.flip = lead.flip; dog.moving = lead.moving; dog.dir = lead.dir;
 }

@@ -119,12 +119,8 @@ def main():
                 ax = part.size[0] / 2
             manifest[name] = {'w': part.size[0], 'h': part.size[1], 'ax': round(ax, 1), 'ay': round(ay, 1)}
             print(f'{name:16s} {part.size[0]:4d}×{part.size[1]:<4d} Anker {ax:.0f},{ay:.0f}')
-    old = {}
     mpath = os.path.join(ROOT, 'assets', 'sprites.json')
-    if os.path.exists(mpath):
-        old = json.load(open(mpath, encoding='utf-8'))
-    old.update(manifest)
-    json.dump(dict(sorted(old.items())), open(mpath, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    json.dump(dict(sorted(manifest.items())), open(mpath, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 
 
 if __name__ == '__main__':
